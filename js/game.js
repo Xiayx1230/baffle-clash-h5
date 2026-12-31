@@ -35,7 +35,7 @@ import {
   drawSheetFrame,
   sheetFrameAt,
   getGreenSheet,
-} from './assets.js?v=factionUi4';
+} from './assets.js?v=gmClear1';
 import {
   collideBallWithPiece,
   resolveNearbyUids,
@@ -64,8 +64,8 @@ import {
   pickLeapTarget,
   drawBlademasterFigure,
   calcDamage,
-} from './combat.js?v=factionUi4';
-import { mountGm } from './gm.js?v=factionUi4';
+} from './combat.js?v=gmClear1';
+import { mountGm } from './gm.js?v=gmClear1';
 
 /** GM / 运行时可改的弹珠参数（初值来自配表） */
 const RT = {
@@ -250,6 +250,20 @@ let state = 'title';
 let lastT = 0;
 let zoomed = false;
 let run = null;
+
+const TUTORIAL_KEY = 'baffleClashTutorialDone';
+const TUTORIAL_STEPS = [
+  null,
+  { text: '点击人类流派', target: () => document.getElementById('faction-human') },
+  { text: '左右移动箭头，使弹珠尽可能撞到尽量多次的挡板', target: () => document.getElementById('game') },
+  { text: '点击发射弹球', target: () => document.getElementById('btn-fire') },
+  { text: '点击开始战斗，勾选后自动开始', target: () => document.getElementById('popup-muster')?.querySelector('.popup-card') },
+  { text: '波次结算3选1，可以选择刷新或放弃回血', target: () => document.getElementById('popup-rogue')?.querySelector('.rogue-shell') },
+  { text: '选择挡板后，进行放置', target: () => document.getElementById('popup-place')?.querySelector('.popup-card') || document.getElementById('game') },
+  { text: '拖动挡板进行可移动', target: () => document.getElementById('game') },
+  { text: '点按挡板出现详细界面', target: () => document.getElementById('game') },
+];
+let tutorial = null;
 
 /** 休整拖拽整块挡板 */
 let drag = null; // { uid, grabOx, grabOy, px, py, moved }
@@ -703,6 +717,136 @@ function movePiece(uid, ox, oy, rot = null) {
   piece.rot = newRot;
   stampPieceOnGrid(uid);
   return true;
+}
+
+function tutorialFinished() {
+  try { return localStorage.getItem(TUTORIAL_KEY) === '1'; } catch { return false; }
+}
+
+function hideTutorial() {
+  document.getElementById('tutorial')?.classList.add('hidden');
+}
+
+function stopTutorial(markDone) {
+  tutorial = null;
+  hideTutorial();
+  if (markDone) {
+    try { localStorage.setItem(TUTORIAL_KEY, '1'); } catch { /* ignore */ }
+  }
+}
+
+function startTutorial() {
+  if (tutorialFinished()) return;
+  tutorial = { step: 1, aim0: null };
+  renderTutorial();
+}
+
+function setTutorialStep(step) {
+  if (!tutorial || tutorial.step === step) return;
+  tutorial.step = step;
+  if (step === 2 && run) tutorial.aim0 = run.aimAngle;
+  renderTutorial();
+}
+
+function phoneRectOf(node) {
+  if (!node || node.classList?.contains('hidden')) return null;
+  const phone = document.querySelector('.phone')?.getBoundingClientRect();
+  const rect = node.getBoundingClientRect();
+  if (!phone || rect.width < 2 || rect.height < 2) return null;
+  return {
+    left: rect.left - phone.left,
+    top: rect.top - phone.top,
+    width: rect.width,
+    height: rect.height,
+  };
+}
+
+function unionPhoneRects(a, b) {
+  if (!a) return b;
+  if (!b) return a;
+  const left = Math.min(a.left, b.left);
+  const top = Math.min(a.top, b.top);
+  const right = Math.max(a.left + a.width, b.left + b.width);
+  const bottom = Math.max(a.top + a.height, b.top + b.height);
+  return { left, top, width: right - left, height: bottom - top };
+}
+
+function tutorialTargetRect(step) {
+  if (step === 6) {
+    return unionPhoneRects(
+      phoneRectOf(document.getElementById('game')),
+      phoneRectOf(document.getElementById('popup-place')?.querySelector('.popup-card')),
+    );
+  }
+  return phoneRectOf(TUTORIAL_STEPS[step]?.target?.());
+}
+
+function renderTutorial() {
+  const root = document.getElementById('tutorial');
+  const hole = document.getElementById('tutorial-hole');
+  const arrow = document.getElementById('tutorial-arrow');
+  const stepEl = document.getElementById('tutorial-step');
+  const textEl = document.getElementById('tutorial-text');
+  if (!root || !hole || !arrow || !stepEl || !textEl) return;
+  if (!tutorial || state === 'title' || state === 'result') {
+    root.classList.add('hidden');
+    return;
+  }
+  const waiting = state === 'flying' || state === 'clash' || state === 'strategy';
+  if (waiting) {
+    root.classList.add('hidden');
+    return;
+  }
+  const spec = TUTORIAL_STEPS[tutorial.step];
+  const rect = tutorialTargetRect(tutorial.step);
+  if (!spec || !rect) {
+    root.classList.add('hidden');
+    return;
+  }
+  root.classList.remove('hidden');
+  stepEl.textContent = `${tutorial.step}/8`;
+  textEl.textContent = spec.text;
+  const pad = tutorial.step === 2 || tutorial.step >= 7 ? 4 : 6;
+  hole.style.left = `${rect.left - pad}px`;
+  hole.style.top = `${rect.top - pad}px`;
+  hole.style.width = `${rect.width + pad * 2}px`;
+  hole.style.height = `${rect.height + pad * 2}px`;
+  const phoneH = document.querySelector('.phone')?.getBoundingClientRect().height || 640;
+  const holeMid = rect.top + rect.height / 2;
+  const card = root.querySelector('.tutorial-card');
+  if (holeMid > phoneH * 0.48) {
+    card.style.top = '12px';
+    card.style.bottom = 'auto';
+    arrow.style.top = `${Math.max(8, rect.top - 22)}px`;
+    arrow.style.transform = 'none';
+  } else {
+    card.style.top = 'auto';
+    card.style.bottom = '16px';
+    arrow.style.top = `${rect.top + rect.height + 6}px`;
+    arrow.style.transform = 'rotate(180deg)';
+  }
+  arrow.style.left = `${rect.left + rect.width / 2 - 10}px`;
+}
+
+function syncTutorial() {
+  if (!tutorial) return;
+  if (run && run.factionId && run.factionId !== 'human') {
+    stopTutorial(false);
+    return;
+  }
+  if (tutorial.step === 1 && state === 'rest' && run?.factionId === 'human') setTutorialStep(2);
+  if (tutorial.step === 2 && run && tutorial.aim0 != null && Math.abs((run.aimAngle || 0) - tutorial.aim0) > 0.12) {
+    setTutorialStep(3);
+  }
+  if (tutorial.step === 3 && (state === 'flying' || state === 'muster' || state === 'clash')) {
+    if (state === 'muster') setTutorialStep(4);
+  }
+  if (tutorial.step <= 3 && state === 'muster') setTutorialStep(4);
+  if (tutorial.step <= 4 && state === 'rogue') setTutorialStep(5);
+  if (tutorial.step === 5 && state === 'place') setTutorialStep(6);
+  if (tutorial.step === 6 && state === 'rogue') setTutorialStep(5);
+  if (tutorial.step <= 6 && state === 'rest' && (run?.wave || 0) >= 2) setTutorialStep(7);
+  renderTutorial();
 }
 
 function showScreen(name) {
@@ -4490,6 +4634,7 @@ function returnToTitle() {
   run = null;
   state = 'title';
   drag = null;
+  stopTutorial(false);
   el.popupPause?.classList.add('hidden');
   el.popupBag?.classList.add('hidden');
   el.popupStrategy?.classList.add('hidden');
@@ -7125,6 +7270,7 @@ function showPieceInfo(piece) {
     el.pieceBranchA.classList.add('hidden'); el.pieceBranchB.classList.add('hidden');
   }
   el.popupPieceDetail.classList.remove('hidden');
+  if (tutorial?.step === 8 && state === 'rest') stopTutorial(true);
 }
 
 function findUpgradeMaterial(piece) {
@@ -7240,6 +7386,8 @@ function onPointerUp(e) {
     const oy = c.y - drag.offY;
     if (!movePiece(drag.uid, ox, oy)) {
       setHint('占格冲突或越界，已还原');
+    } else if (tutorial?.step === 7) {
+      setTutorialStep(8);
     }
   }
   drag = null;
@@ -7256,24 +7404,28 @@ canvas.addEventListener('touchend', onPointerUp, { passive: false });
 el.btnStart.addEventListener('click', () => {
   state = 'faction';
   showScreen('faction');
+  startTutorial();
 });
 
 el.btnFactionHuman.addEventListener('click', () => {
   run = createRun('human');
   enterRest();
   resize();
+  if (tutorial) setTutorialStep(2);
 });
 
 el.btnFactionUndead.addEventListener('click', () => {
   run = createRun('undead');
   enterRest();
   resize();
+  stopTutorial(false);
 });
 
 el.btnFactionBeast.addEventListener('click', () => {
   run = createRun('beast');
   openGraftPick();
   resize();
+  stopTutorial(false);
 });
 
 el.btnQuit.addEventListener('click', () => {
@@ -7429,10 +7581,12 @@ function frame(t) {
       refreshHud();
       draw();
     }
+    syncTutorial();
   } else {
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
     ctx.fillStyle = '#15202a';
     ctx.fillRect(0, 0, W, H);
+    if (tutorial && state === 'faction') renderTutorial();
   }
   requestAnimationFrame(frame);
 }
@@ -7538,6 +7692,15 @@ function gmAddBaffle(typeId) {
     : '放置失败';
 }
 
+function gmClearData() {
+  try { localStorage.removeItem(TUTORIAL_KEY); } catch { /* ignore */ }
+  RT.ballSpeed = BALL_SPEED;
+  RT.ballFlightTime = BALL_FLIGHT_TIME;
+  RT.hitCooldown = HIT_COOLDOWN;
+  returnToTitle();
+  return '已清除本地数据，新手教程可再次触发';
+}
+
 function gmClearBaffles() {
   gmEnsureRun();
   const ids = Object.keys(run.pieces);
@@ -7630,4 +7793,5 @@ mountGm({
   openRogueNow: gmOpenRogueNow,
   refreshBoss: gmRefreshBoss,
   skipToClash: gmSkipToClash,
+  clearData: gmClearData,
 });

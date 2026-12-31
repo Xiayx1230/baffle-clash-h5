@@ -471,7 +471,7 @@ function loadOne(src) {
     const img = new Image();
     img.onload = () => resolve(img);
     img.onerror = () => resolve(null);
-    img.src = `${src}?v=factionUi4`;
+    img.src = `${src}?v=gmClear1`;
   });
   cache.set(src, p);
   return p;

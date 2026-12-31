@@ -199,7 +199,7 @@ body {
   padding: 0 16px 18px;
   image-rendering: auto;
   background-color: #0b1220;
-  background-image: url("assets/title-bg.jpg?v=factionUi4");
+  background-image: url("assets/title-bg.jpg?v=gmClear1");
   background-repeat: no-repeat;
   background-position: center;
   background-size: cover;
@@ -243,7 +243,7 @@ body {
   padding: 0 24px 0 74px;
   border: 0;
   background-color: transparent;
-  background-image: url("assets/title-btn-sheet.png?v=factionUi4");
+  background-image: url("assets/title-btn-sheet.png?v=gmClear1");
   background-repeat: no-repeat;
   box-shadow: none;
   color: #f7fbff;
@@ -318,7 +318,7 @@ body {
 
 .faction-screen {
   background-color: #0b1220;
-  background-image: url("assets/faction-bg.jpg?v=factionUi4");
+  background-image: url("assets/faction-bg.jpg?v=gmClear1");
   background-repeat: no-repeat;
   background-position: center;
   background-size: cover;
@@ -390,7 +390,7 @@ body {
 .fc-hi {
   position: absolute;
   pointer-events: none;
-  background-image: url("assets/faction-card-sheet.png?v=factionUi4");
+  background-image: url("assets/faction-card-sheet.png?v=gmClear1");
   background-repeat: no-repeat;
 }
 
@@ -407,7 +407,7 @@ body {
 .fc-card {
   inset: 0 0 8px;
   z-index: 1;
-  background-image: url("assets/faction-card-idle.png?v=factionUi4");
+  background-image: url("assets/faction-card-idle.png?v=gmClear1");
   background-size: 100% 100%;
   background-position: center;
 }
@@ -480,7 +480,7 @@ body {
   font-size: 22px;
   font-weight: 700;
   text-shadow: 0 1px 0 #061018;
-  background-image: url("assets/faction-card-sheet.png?v=factionUi4");
+  background-image: url("assets/faction-card-sheet.png?v=gmClear1");
   background-repeat: no-repeat;
   background-size: 648.101% 428.931%;
   background-position: 3.580% 65.201%;
@@ -507,7 +507,7 @@ body {
   padding: 0 10px;
   font-size: 15px;
   font-weight: 600;
-  background-image: url("assets/faction-card-sheet.png?v=factionUi4");
+  background-image: url("assets/faction-card-sheet.png?v=gmClear1");
   background-repeat: no-repeat;
   background-size: 265.974% 1364.000%;
   background-position: 33.646% 53.481%;
@@ -519,7 +519,7 @@ body {
   font-size: 12px;
   line-height: 1.35;
   color: #d7e4ef;
-  background-image: url("assets/faction-card-sheet.png?v=factionUi4");
+  background-image: url("assets/faction-card-sheet.png?v=gmClear1");
   background-repeat: no-repeat;
   background-size: 261.893% 775.000%;
   background-position: 33.491% 67.172%;
@@ -538,7 +538,7 @@ body {
   font-size: 10px;
   text-align: center;
   color: #e8f2fb;
-  background-image: url("assets/faction-card-sheet.png?v=factionUi4");
+  background-image: url("assets/faction-card-sheet.png?v=gmClear1");
   background-repeat: no-repeat;
   background-size: 1101.075% 1948.571%;
   background-position: 22.556% 77.434%;
@@ -555,7 +555,7 @@ body {
   margin-top: 4px;
   color: #f4f8ff;
   font-size: 12px;
-  background-image: url("assets/faction-card-sheet.png?v=factionUi4");
+  background-image: url("assets/faction-card-sheet.png?v=gmClear1");
   background-repeat: no-repeat;
   background-size: 189.279% 1240.000%;
   background-position: 16.563% 87.560%;
@@ -635,7 +635,7 @@ body {
   padding: 0;
   border: 0;
   background-color: transparent;
-  background-image: url("assets/launch-ui-sheet.png?v=factionUi4");
+  background-image: url("assets/launch-ui-sheet.png?v=gmClear1");
   background-repeat: no-repeat;
   background-size: 258.6px 174.8px;
   background-position: -7.1px -2.6px;
@@ -724,7 +724,7 @@ body {
   justify-content: center;
   border: 0;
   background-color: transparent;
-  background-image: url("assets/launch-ui-sheet.png?v=factionUi4");
+  background-image: url("assets/launch-ui-sheet.png?v=gmClear1");
   background-repeat: no-repeat;
   background-size: 344.4px 210.6px;
   background-position: -130.9px -93.2px;
@@ -741,7 +741,7 @@ body {
   padding: 0;
   border: 0;
   background-color: transparent;
-  background-image: url("assets/launch-ui-sheet.png?v=factionUi4");
+  background-image: url("assets/launch-ui-sheet.png?v=gmClear1");
   background-repeat: no-repeat;
   font-size: 11px;
 }
@@ -812,7 +812,7 @@ body {
 .icon-btn.pause-btn {
   margin-left: auto;
   background-color: transparent;
-  background-image: url("assets/launch-ui-sheet.png?v=factionUi4");
+  background-image: url("assets/launch-ui-sheet.png?v=gmClear1");
   background-repeat: no-repeat;
   background-size: 292.6px 208.1px;
   background-position: -248.2px -96.1px;
@@ -966,7 +966,7 @@ body {
   pointer-events: auto;
   padding: 10px 8px;
   background-color: #05080dcc;
-  background-image: url("assets/rogue-body-sheet.png?v=factionUi4");
+  background-image: url("assets/rogue-body-sheet.png?v=gmClear1");
   background-repeat: no-repeat;
   background-size: 217.410% 227.333%;
   background-position: 3.436% 93.455%;
@@ -1008,7 +1008,7 @@ body {
 .rogue-plate {
   inset: 12px;
   z-index: 0;
-  background-image: url("assets/rogue-body-sheet.png?v=factionUi4");
+  background-image: url("assets/rogue-body-sheet.png?v=gmClear1");
   background-size: 217.410% 232.765%;
   background-position: 3.436% 7.455%;
 }
@@ -1019,7 +1019,7 @@ body {
   right: 26px;
   height: 12px;
   z-index: 2;
-  background-image: url("assets/rogue-body-sheet.png?v=factionUi4");
+  background-image: url("assets/rogue-body-sheet.png?v=gmClear1");
 }
 
 .rogue-edge-top {
@@ -1040,7 +1040,7 @@ body {
   bottom: 26px;
   width: 12px;
   z-index: 2;
-  background-image: url("assets/rogue-body-sheet.png?v=factionUi4");
+  background-image: url("assets/rogue-body-sheet.png?v=gmClear1");
 }
 
 .rogue-edge-left {
@@ -1059,7 +1059,7 @@ body {
   width: 30px;
   height: 30px;
   z-index: 3;
-  background-image: url("assets/rogue-body-sheet.png?v=factionUi4");
+  background-image: url("assets/rogue-body-sheet.png?v=gmClear1");
 }
 
 .rogue-tl {
@@ -1114,7 +1114,7 @@ body {
 .rt-plate,
 .rt-frame {
   inset: 6px 0;
-  background-image: url("assets/rogue-title-sheet.png?v=factionUi4");
+  background-image: url("assets/rogue-title-sheet.png?v=gmClear1");
 }
 
 .rt-plate {
@@ -1133,7 +1133,7 @@ body {
   top: 14px;
   width: 36px;
   height: 22px;
-  background-image: url("assets/rogue-title-sheet.png?v=factionUi4");
+  background-image: url("assets/rogue-title-sheet.png?v=gmClear1");
 }
 
 .rt-wing-l {
@@ -1154,7 +1154,7 @@ body {
   width: 22px;
   height: 22px;
   margin-left: -11px;
-  background-image: url("assets/rogue-title-sheet.png?v=factionUi4");
+  background-image: url("assets/rogue-title-sheet.png?v=gmClear1");
   background-size: 882.759% 423.140%;
   background-position: 38.326% 78.517%;
 }
@@ -1163,7 +1163,7 @@ body {
   left: 18px;
   right: 18px;
   height: 3px;
-  background-image: url("assets/rogue-title-sheet.png?v=factionUi4");
+  background-image: url("assets/rogue-title-sheet.png?v=gmClear1");
 }
 
 .rt-hi-top {
@@ -1244,7 +1244,7 @@ body {
   padding: 3px 10px;
   font-size: 13px;
   line-height: 1.25;
-  background-image: url("assets/rogue-card-sheet.png?v=factionUi4");
+  background-image: url("assets/rogue-card-sheet.png?v=gmClear1");
   background-repeat: no-repeat;
   background-size: 154.683% 1065.625%;
   background-position: 79.558% 47.411%;
@@ -1258,7 +1258,7 @@ body {
   color: #d5e2ec;
   font-size: 11px;
   line-height: 1.3;
-  background-image: url("assets/rogue-card-sheet.png?v=factionUi4");
+  background-image: url("assets/rogue-card-sheet.png?v=gmClear1");
   background-repeat: no-repeat;
   background-size: 156.098% 675.248%;
   background-position: 78.533% 63.511%;
@@ -1273,7 +1273,7 @@ body {
   margin-top: 0;
   border: 0;
   background-color: transparent;
-  background-image: url("assets/rogue-card-sheet.png?v=factionUi4");
+  background-image: url("assets/rogue-card-sheet.png?v=gmClear1");
   background-repeat: no-repeat;
   background-size: 154.683% 988.406%;
   background-position: 79.558% 78.467%;
@@ -1288,7 +1288,7 @@ body {
   bottom: 0;
   height: 16px;
   z-index: 0;
-  background-image: url("assets/rogue-card-sheet.png?v=factionUi4");
+  background-image: url("assets/rogue-card-sheet.png?v=gmClear1");
   background-size: 330.323% 960.563%;
   background-position: 53.221% 96.072%;
 }
@@ -1296,7 +1296,7 @@ body {
 .rc-bg {
   inset: 6px 6px 10px;
   z-index: 0;
-  background-image: url("assets/rogue-card-sheet.png?v=factionUi4");
+  background-image: url("assets/rogue-card-sheet.png?v=gmClear1");
   background-size: 229.596% 320.188%;
   background-position: 6.228% 9.382%;
 }
@@ -1304,13 +1304,13 @@ body {
 .rc-frame {
   inset: 2px 2px 8px;
   z-index: 2;
-  background-image: url("assets/rogue-card-sheet.png?v=factionUi4");
+  background-image: url("assets/rogue-card-sheet.png?v=gmClear1");
   background-size: 217.410% 280.658%;
   background-position: 93.671% 5.239%;
 }
 
 .rc-slot {
-  background-image: url("assets/rogue-card-sheet.png?v=factionUi4");
+  background-image: url("assets/rogue-card-sheet.png?v=gmClear1");
   background-repeat: no-repeat;
   background-size: 509.453% 341.000%;
   background-position: 6.440% 65.353%;
@@ -1322,7 +1322,7 @@ body {
   bottom: 14px;
   height: 22px;
   z-index: 1;
-  background-image: url("assets/rogue-card-sheet.png?v=factionUi4");
+  background-image: url("assets/rogue-card-sheet.png?v=gmClear1");
   background-size: 154.683% 988.406%;
   background-position: 79.558% 78.467%;
 }
@@ -1337,7 +1337,7 @@ body {
   bottom: 38px;
   height: 3px;
   z-index: 2;
-  background-image: url("assets/rogue-card-sheet.png?v=factionUi4");
+  background-image: url("assets/rogue-card-sheet.png?v=gmClear1");
   background-size: 334.641% 4871.429%;
   background-position: 5.710% 91.916%;
 }
@@ -1346,7 +1346,7 @@ body {
   width: 14px;
   height: 14px;
   z-index: 3;
-  background-image: url("assets/rogue-card-sheet.png?v=factionUi4");
+  background-image: url("assets/rogue-card-sheet.png?v=gmClear1");
 }
 
 .rc-hi-tl {
@@ -1384,7 +1384,7 @@ body {
   height: 22px;
   z-index: 4;
   opacity: 0;
-  background-image: url("assets/rogue-card-sheet.png?v=factionUi4");
+  background-image: url("assets/rogue-card-sheet.png?v=gmClear1");
   background-size: 1706.667% 1240.000%;
   background-position: 93.983% 94.258%;
 }
@@ -1763,7 +1763,7 @@ body {
   padding: 0;
   border: 0;
   background-color: transparent;
-  background-image: url("assets/launch-ui-sheet.png?v=factionUi4");
+  background-image: url("assets/launch-ui-sheet.png?v=gmClear1");
   background-repeat: no-repeat;
   background-size: 326.6px 218.8px;
   background-position: -6.1px -102.6px;
@@ -1809,7 +1809,7 @@ body {
 .pd-close,
 .pd-close-icon,
 .pd-btn {
-  background-image: url("assets/piece-detail-sheet.png?v=factionUi4");
+  background-image: url("assets/piece-detail-sheet.png?v=gmClear1");
   background-repeat: no-repeat;
 }
 
@@ -1984,7 +1984,7 @@ body {
 .pd-div,
 .pd-label,
 .pd-value {
-  background-image: url("assets/piece-detail-desc-sheet.png?v=factionUi4");
+  background-image: url("assets/piece-detail-desc-sheet.png?v=gmClear1");
   background-repeat: no-repeat;
 }
 
@@ -2187,7 +2187,7 @@ body {
   width: 14px;
   height: 14px;
   transform: translateY(-50%);
-  background-image: url("assets/piece-detail-sheet.png?v=factionUi4");
+  background-image: url("assets/piece-detail-sheet.png?v=gmClear1");
   background-repeat: no-repeat;
 }
 
@@ -2203,4 +2203,54 @@ body {
 #popup-piece-detail .pd-btn-take::before {
   background-size: 1896.296% 1337.255%;
   background-position: 90.515% 85.420%;
+}
+
+.tutorial {
+  position: absolute;
+  inset: 0;
+  z-index: 95;
+  pointer-events: none;
+}
+
+.tutorial-hole {
+  position: absolute;
+  border: 2px solid #ff5a4a;
+  border-radius: 10px;
+  box-shadow: 0 0 0 9999px rgba(4, 10, 18, 0.58);
+  pointer-events: none;
+}
+
+.tutorial-arrow {
+  position: absolute;
+  width: 0;
+  height: 0;
+  border-left: 10px solid transparent;
+  border-right: 10px solid transparent;
+  border-top: 16px solid #ff4a3a;
+  filter: drop-shadow(0 1px 0 #4a100c);
+  pointer-events: none;
+}
+
+.tutorial-card {
+  position: absolute;
+  left: 16px;
+  right: 16px;
+  padding: 10px 12px;
+  border: 2px solid #7ec8e8;
+  background: rgba(10, 22, 34, 0.94);
+  color: #f4f8ff;
+  box-shadow: 0 6px 18px #0008;
+  pointer-events: none;
+}
+
+.tutorial-step {
+  margin: 0 0 4px;
+  color: #9fd4ef;
+  font-size: 11px;
+}
+
+.tutorial-text {
+  margin: 0;
+  font-size: 14px;
+  line-height: 1.4;
 }

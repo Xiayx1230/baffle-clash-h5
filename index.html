@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <title>弹珠编队对冲</title>
-  <link rel="stylesheet" href="style.css?v=factionUi4" />
+  <link rel="stylesheet" href="style.css?v=gmClear1" />
 </head>
 <body>
   <button type="button" id="gm-toggle" class="gm-toggle" title="快捷键 ~">GM</button>
@@ -63,6 +63,10 @@
       <button type="button" id="gm-open-rogue" class="btn gm-btn">打开三选一</button>
       <button type="button" id="gm-refresh-boss" class="btn gm-btn">重刷Boss灾害</button>
       <button type="button" id="gm-skip-to-clash" class="btn gm-btn">空编队开战</button>
+    </section>
+    <section class="gm-sec">
+      <h4>数据</h4>
+      <button type="button" id="gm-clear-data" class="btn gm-btn">清除数据</button>
     </section>
     <p id="gm-log" class="gm-log">—</p>
   </aside>
@@ -326,8 +330,16 @@
       <details id="result-details" class="result-details"><summary>查看本局详细数据</summary></details>
       <button type="button" id="btn-home" class="btn primary">回到开始</button>
     </section>
+    <div id="tutorial" class="tutorial hidden" aria-live="polite">
+      <div id="tutorial-hole" class="tutorial-hole"></div>
+      <div id="tutorial-arrow" class="tutorial-arrow" aria-hidden="true"></div>
+      <div class="tutorial-card">
+        <p id="tutorial-step" class="tutorial-step">1/8</p>
+        <p id="tutorial-text" class="tutorial-text">点击人类流派</p>
+      </div>
+    </div>
   </div>
 
-  <script type="module" src="js/game.js?v=factionUi4"></script>
+  <script type="module" src="js/game.js?v=gmClear1"></script>
 </body>
 </html>

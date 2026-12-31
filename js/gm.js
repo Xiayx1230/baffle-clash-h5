@@ -163,6 +163,10 @@ export function mountGm(api) {
     syncForm();
   });
   $('gm-skip-to-clash')?.addEventListener('click', () => log(api.skipToClash()));
+  $('gm-clear-data')?.addEventListener('click', () => {
+    log(api.clearData());
+    syncForm();
+  });
 
   // Boss 快捷跳转
   for (const [wave, key] of Object.entries({ 10: 'medusa', 20: 'slime', 30: 'dragon' })) {
