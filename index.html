@@ -1,0 +1,333 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <title>弹珠编队对冲</title>
+  <link rel="stylesheet" href="style.css?v=factionUi4" />
+</head>
+<body>
+  <button type="button" id="gm-toggle" class="gm-toggle" title="快捷键 ~">GM</button>
+  <aside id="gm-panel" class="gm-panel hidden" aria-label="GM调试">
+    <header class="gm-head">
+      <strong>GM 工具</strong>
+      <button type="button" id="gm-sync" class="btn gm-mini">同步</button>
+    </header>
+    <section class="gm-sec">
+      <h4>关卡</h4>
+      <label class="gm-row">波次 <input id="gm-wave" type="number" min="1" max="30" step="1" /></label>
+      <button type="button" id="gm-goto-wave" class="btn primary gm-btn">跳转休整</button>
+      <div class="gm-row-btns">
+        <button type="button" id="gm-boss-medusa" class="btn gm-mini">美杜莎10</button>
+        <button type="button" id="gm-boss-slime" class="btn gm-mini">史莱姆20</button>
+        <button type="button" id="gm-boss-dragon" class="btn gm-mini">火龙30</button>
+      </div>
+    </section>
+    <section class="gm-sec">
+      <h4>血量</h4>
+      <label class="gm-row">己血 <input id="gm-self-hp" type="number" step="1" /></label>
+      <label class="gm-row">敌血 <input id="gm-enemy-hp" type="number" step="1" /></label>
+      <button type="button" id="gm-apply-hp" class="btn gm-btn">应用血量</button>
+    </section>
+    <section class="gm-sec">
+      <h4>弹珠数值</h4>
+      <label class="gm-row">弹速 <input id="gm-ball-speed" type="number" step="10" /></label>
+      <label class="gm-row">飞行秒 <input id="gm-ball-flight" type="number" step="0.5" /></label>
+      <label class="gm-row">命中CD <input id="gm-hit-cd" type="number" step="0.05" /></label>
+      <button type="button" id="gm-apply-ball" class="btn gm-btn">应用弹珠</button>
+    </section>
+    <section class="gm-sec">
+      <h4>挡板</h4>
+      <label class="gm-row">种类
+        <select id="gm-baffle-id"></select>
+      </label>
+      <label class="gm-row">perHit <input id="gm-per-hit" type="number" step="0.1" /></label>
+      <label class="gm-row">perHit% <input id="gm-per-hit-pct" type="number" step="0.01" /></label>
+      <label class="gm-row">toyValue <input id="gm-toy-value" type="number" step="0.05" /></label>
+      <button type="button" id="gm-apply-baffle-stats" class="btn gm-btn">改该挡板数值</button>
+      <button type="button" id="gm-add-baffle" class="btn primary gm-btn">放到空位</button>
+      <button type="button" id="gm-clear-baffles" class="btn gm-btn">清空挡板</button>
+    </section>
+    <section class="gm-sec">
+      <h4>强化 / 流程</h4>
+      <label class="gm-row">强化
+        <select id="gm-enhance-id"></select>
+      </label>
+      <button type="button" id="gm-add-enhance" class="btn gm-btn">获得强化</button>
+      <label class="gm-row">策略卡
+        <select id="gm-strategy-id"></select>
+      </label>
+      <button type="button" id="gm-add-strategy" class="btn gm-btn">装备策略卡</button>
+      <button type="button" id="gm-win-wave" class="btn gm-btn">直接波胜</button>
+      <button type="button" id="gm-open-rogue" class="btn gm-btn">打开三选一</button>
+      <button type="button" id="gm-refresh-boss" class="btn gm-btn">重刷Boss灾害</button>
+      <button type="button" id="gm-skip-to-clash" class="btn gm-btn">空编队开战</button>
+    </section>
+    <p id="gm-log" class="gm-log">—</p>
+  </aside>
+
+  <div class="phone">
+    <!-- 游戏开始 -->
+    <section id="screen-title" class="screen">
+      <div class="title-logo-slot" aria-hidden="true"></div>
+      <h1 class="pixel-title">弹珠编队对冲</h1>
+      <p class="tagline">弹射结算后再对冲 · 休整挪挡板 · 30波</p>
+      <div class="title-actions">
+        <button type="button" id="btn-start" class="btn title-btn title-btn-start">游戏开始</button>
+        <button type="button" id="btn-settings" class="btn title-btn title-btn-settings">设置</button>
+        <button type="button" id="btn-quit" class="btn title-btn title-btn-quit">退出游戏</button>
+      </div>
+      <p class="style-note">画风：转运兵团像素</p>
+      <div id="popup-settings" class="popup hidden" role="dialog" aria-modal="true" aria-label="设置">
+        <div class="popup-card bag-card">
+          <h2>设置</h2>
+          <p class="bag-tip">开始界面设置。</p>
+          <button type="button" id="settings-close" class="btn">关闭</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- 流派选择 -->
+    <section id="screen-faction" class="screen faction-screen hidden">
+      <h1 class="faction-title">流派选择</h1>
+      <div class="faction-list">
+        <button type="button" id="faction-human" class="faction-card faction-human">
+          <span class="fc-shadow" aria-hidden="true"></span>
+          <span class="fc-card" aria-hidden="true"></span>
+          <span class="fc-select" aria-hidden="true"></span>
+          <span class="fc-hi fc-hi-tl" aria-hidden="true"></span>
+          <span class="fc-hi fc-hi-tr" aria-hidden="true"></span>
+          <span class="fc-hi fc-hi-bl" aria-hidden="true"></span>
+          <span class="fc-hi fc-hi-br" aria-hidden="true"></span>
+          <span class="faction-icon" aria-hidden="true">人</span>
+          <span class="faction-copy">
+            <strong>人类</strong>
+            <span>次数流派，通过反复打击挡板获得挡板效果战斗</span>
+            <span class="faction-tags"><i>次数</i><i>打击</i><i>成长</i><i>技能</i></span>
+          </span>
+          <span class="faction-pick">选择</span>
+        </button>
+        <button type="button" id="faction-undead" class="faction-card faction-undead">
+          <span class="fc-shadow" aria-hidden="true"></span>
+          <span class="fc-card" aria-hidden="true"></span>
+          <span class="fc-select" aria-hidden="true"></span>
+          <span class="fc-hi fc-hi-tl" aria-hidden="true"></span>
+          <span class="fc-hi fc-hi-tr" aria-hidden="true"></span>
+          <span class="fc-hi fc-hi-bl" aria-hidden="true"></span>
+          <span class="fc-hi fc-hi-br" aria-hidden="true"></span>
+          <span class="faction-icon" aria-hidden="true">亡</span>
+          <span class="faction-copy">
+            <strong>亡灵</strong>
+            <span>虚化流派，通过将挡板虚化并消耗增强角色战力</span>
+            <span class="faction-tags"><i>虚化</i><i>召唤</i><i>骷髅</i><i>巫妖</i></span>
+          </span>
+          <span class="faction-pick">选择</span>
+        </button>
+        <button type="button" id="faction-beast" class="faction-card faction-beast">
+          <span class="fc-shadow" aria-hidden="true"></span>
+          <span class="fc-card" aria-hidden="true"></span>
+          <span class="fc-select" aria-hidden="true"></span>
+          <span class="fc-hi fc-hi-tl" aria-hidden="true"></span>
+          <span class="fc-hi fc-hi-tr" aria-hidden="true"></span>
+          <span class="fc-hi fc-hi-bl" aria-hidden="true"></span>
+          <span class="fc-hi fc-hi-br" aria-hidden="true"></span>
+          <span class="faction-icon" aria-hidden="true">兽</span>
+          <span class="faction-copy">
+            <strong>兽人</strong>
+            <span>吞噬流派，通过吃弹珠使奇美拉获得强化的力量</span>
+            <span class="faction-tags"><i>吞噬</i><i>嵌合</i><i>奇美拉</i><i>成长</i></span>
+          </span>
+          <span class="faction-pick">选择</span>
+        </button>
+      </div>
+    </section>
+
+    <!-- 主战场 -->
+    <section id="screen-battle" class="screen hidden">
+      <header class="battle-hud">
+        <span id="wave-label" class="wave-badge">第1/30波</span>
+        <button type="button" id="btn-pause" class="icon-btn pause-btn" title="暂停" aria-label="暂停"></button>
+        <button type="button" id="btn-zoom" class="icon-btn" title="放大镜（仅观察）">🔍</button>
+      </header>
+      <div class="hp-row">
+        <span id="self-hp" class="hp self"><i class="hp-track"><b id="self-hp-fill"></b></i><em id="self-hp-text">己 40</em></span>
+        <span id="enemy-hp" class="hp enemy"><i class="hp-track"><b id="enemy-hp-fill"></b></i><em id="enemy-hp-text">敌 12</em></span>
+      </div>
+      <div id="flight-wrap" class="flight-wrap hidden">
+        <div class="flight-bar"><div id="flight-fill" class="flight-fill"></div></div>
+        <span id="flight-text" class="flight-text">弹射 5.0s</span>
+      </div>
+      <div class="stage silver-frame">
+        <span class="sf-corner sf-tl" aria-hidden="true"></span>
+        <span class="sf-corner sf-tr" aria-hidden="true"></span>
+        <span class="sf-corner sf-bl" aria-hidden="true"></span>
+        <span class="sf-corner sf-br" aria-hidden="true"></span>
+        <canvas id="game" width="360" height="640"></canvas>
+      </div>
+      <p id="battle-hint" class="hint">休整：拖挡板换位，瞄准后发射</p>
+      <div class="battle-dock">
+        <div class="dock-side dock-left">
+          <button type="button" id="btn-strategy" class="dock-btn" title="策略卡" aria-label="策略卡">策略卡</button>
+          <button type="button" id="btn-bag" class="dock-btn bag-btn" title="背包" aria-label="背包">
+            背包
+            <span id="bag-count" class="bag-count">0</span>
+          </button>
+        </div>
+        <div class="dock-center">
+          <button type="button" id="btn-fire" class="btn fire primary" aria-label="发射"></button>
+          <button type="button" id="btn-speed" class="btn speed" title="切换战斗速度" aria-label="1倍速"></button>
+        </div>
+        <div class="dock-side dock-right">
+          <button type="button" id="btn-shop" class="dock-btn" title="商店" aria-label="商店">商店</button>
+        </div>
+      </div>
+      <div id="popup-bag" class="popup hidden" role="dialog" aria-modal="true" aria-label="背包">
+        <div class="popup-card bag-card">
+          <h2>背包</h2>
+          <p id="bag-tip" class="bag-tip">5×5。休整时点棋盘挡板存入，点格子取出。</p>
+          <div id="bag-grid" class="bag-grid"></div>
+          <button type="button" id="bag-close" class="btn">关闭</button>
+        </div>
+      </div>
+      <div id="popup-strategy" class="popup hidden" role="dialog" aria-modal="true" aria-label="策略卡">
+        <div class="popup-card bag-card">
+          <h2>策略卡</h2>
+          <p id="strategy-tip" class="bag-tip">最多装备 3 张。当前没有策略卡。</p>
+          <div id="strategy-slots" class="strategy-slots"></div>
+          <button type="button" id="strategy-close" class="btn">关闭</button>
+        </div>
+      </div>
+      <div id="popup-strategy-pick" class="popup hidden" role="dialog" aria-modal="true" aria-label="选择策略卡">
+        <div class="popup-card bag-card">
+          <h2>选择策略卡</h2>
+          <p class="bag-tip">最多装备 3 张，同名不重复。选中的卡下一波生效。</p>
+          <div id="strategy-pick-list" class="strategy-pick-list"></div>
+          <button type="button" id="strategy-pick-skip" class="btn">跳过</button>
+        </div>
+      </div>
+      <div id="popup-shop" class="popup hidden" role="dialog" aria-modal="true" aria-label="商店">
+        <div class="popup-card bag-card">
+          <h2>商店</h2>
+          <p id="shop-tip" class="bag-tip">休整阶段可进入。当前没有商品。</p>
+          <button type="button" id="shop-close" class="btn">关闭</button>
+        </div>
+      </div>
+      <div id="popup-pause" class="popup hidden" role="dialog" aria-modal="true" aria-label="暂停">
+        <div class="popup-card pause-card">
+          <h2>暂停</h2>
+          <div class="pause-actions">
+            <button type="button" id="pause-resume" class="btn primary">继续游戏</button>
+            <button type="button" id="pause-home" class="btn">回归主界面</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 波后三选一 -->
+    <div id="popup-rogue" class="popup hidden" role="dialog" aria-modal="true">
+      <div class="rogue-shell">
+        <span class="rogue-plate" aria-hidden="true"></span>
+        <span class="rogue-edge rogue-edge-top" aria-hidden="true"></span>
+        <span class="rogue-edge rogue-edge-bottom" aria-hidden="true"></span>
+        <span class="rogue-edge rogue-edge-left" aria-hidden="true"></span>
+        <span class="rogue-edge rogue-edge-right" aria-hidden="true"></span>
+        <span class="rogue-corner rogue-tl" aria-hidden="true"></span>
+        <span class="rogue-corner rogue-tr" aria-hidden="true"></span>
+        <span class="rogue-corner rogue-bl" aria-hidden="true"></span>
+        <span class="rogue-corner rogue-br" aria-hidden="true"></span>
+        <div class="rogue-head">
+          <span class="rt-plate" aria-hidden="true"></span>
+          <span class="rt-frame" aria-hidden="true"></span>
+          <span class="rt-wing rt-wing-l" aria-hidden="true"></span>
+          <span class="rt-wing rt-wing-r" aria-hidden="true"></span>
+          <span class="rt-diamond" aria-hidden="true"></span>
+          <span class="rt-hi rt-hi-top" aria-hidden="true"></span>
+          <span class="rt-hi rt-hi-bot" aria-hidden="true"></span>
+          <h2>选一个挡板</h2>
+        </div>
+        <div id="rogue-options" class="option-row"></div>
+        <div class="rogue-actions"><button type="button" id="rogue-refresh" class="btn">刷新奖励（3）</button><button type="button" id="rogue-skip" class="btn">放弃并回血</button></div>
+      </div>
+    </div>
+
+    <!-- 弹射后编队结算 -->
+    <div id="popup-muster" class="popup hidden" role="dialog" aria-modal="true">
+      <div class="popup-card">
+        <h2>本轮编队</h2>
+        <ul id="muster-list" class="muster-list"></ul>
+        <p id="muster-fx" class="muster-fx"></p>
+        <label class="muster-auto"><input type="checkbox" id="muster-auto"> 自动确认编队</label>
+        <button type="button" id="muster-start" class="btn primary">开始对冲</button>
+      </div>
+    </div>
+
+    <div id="popup-piece-detail" class="popup hidden" role="dialog" aria-modal="true" aria-label="挡板详情">
+      <div class="pd-shell">
+        <span class="pd-plate" aria-hidden="true"></span>
+        <span class="pd-frame" aria-hidden="true"></span>
+        <div class="pd-title">
+          <h2 id="piece-detail-title">挡板详情</h2>
+        </div>
+        <button type="button" id="piece-detail-close" class="pd-close" aria-label="关闭">
+          <span class="pd-close-icon" aria-hidden="true"></span>
+        </button>
+        <div class="pd-main">
+          <div class="pd-preview">
+            <span id="piece-detail-icon" class="pd-icon"></span>
+          </div>
+          <div class="pd-meta">
+            <div id="piece-detail-type" class="pd-type">挡板</div>
+            <div id="piece-detail-stars" class="pd-stars" aria-label="星级"></div>
+          </div>
+        </div>
+        <div class="pd-info">
+          <span class="pd-info-bg" aria-hidden="true"></span>
+          <span class="pd-info-edge pd-info-top" aria-hidden="true"></span>
+          <span class="pd-info-edge pd-info-bottom" aria-hidden="true"></span>
+          <span class="pd-info-edge pd-info-left" aria-hidden="true"></span>
+          <span class="pd-info-edge pd-info-right" aria-hidden="true"></span>
+          <span class="pd-info-corner pd-info-tl" aria-hidden="true"></span>
+          <span class="pd-info-corner pd-info-tr" aria-hidden="true"></span>
+          <span class="pd-info-corner pd-info-bl" aria-hidden="true"></span>
+          <span class="pd-info-corner pd-info-br" aria-hidden="true"></span>
+          <div class="pd-row"><span class="pd-label">类型</span><span id="piece-detail-kind" class="pd-value"></span></div>
+          <span class="pd-div" aria-hidden="true"></span>
+          <div class="pd-row pd-row-effect"><span class="pd-label">效果</span><span id="piece-detail-effect" class="pd-value"></span></div>
+          <span class="pd-div" aria-hidden="true"></span>
+          <div class="pd-row"><span class="pd-label">升级</span><span id="piece-detail-upgrade" class="pd-value"></span></div>
+        </div>
+        <div class="detail-actions">
+          <button type="button" id="piece-upgrade" class="btn pd-btn pd-btn-upgrade">升星</button>
+          <button type="button" id="piece-take" class="btn pd-btn pd-btn-take">取出</button>
+          <button type="button" id="piece-branch-a" class="btn pd-btn pd-btn-take hidden">分支A</button>
+          <button type="button" id="piece-branch-b" class="btn pd-btn pd-btn-take hidden">分支B</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- 放置挡板 -->
+    <div id="popup-place" class="popup hidden" role="dialog" aria-modal="true">
+      <div class="popup-card">
+        <h2>放置挡板</h2>
+        <p id="place-preview" class="place-preview">—</p>
+        <p class="place-tip">点选原点格；挡板按预设方向放置</p>
+        <div class="place-actions">
+          <button type="button" id="place-confirm" class="btn primary">确认放置</button>
+          <button type="button" id="place-close" class="btn">关闭</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- 结算 -->
+    <section id="screen-result" class="screen hidden">
+      <h1 id="result-title" class="pixel-title">胜利</h1>
+      <p id="result-desc" class="tagline">通关波数</p>
+      <details id="result-details" class="result-details"><summary>查看本局详细数据</summary></details>
+      <button type="button" id="btn-home" class="btn primary">回到开始</button>
+    </section>
+  </div>
+
+  <script type="module" src="js/game.js?v=factionUi4"></script>
+</body>
+</html>
